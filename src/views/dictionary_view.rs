@@ -69,32 +69,37 @@ pub fn DictionaryView() -> Element {
             } else if is_empty {
                 p { "No dictionary items found." }
             } else {
-                table {
-                    class: "table-fixed mx-auto border-collapse border border-white w-[800px] mb-8",
-                    thead {
-                        tr {
-                            class: "bg-white text-black",
-                            th { class: "border border-gray-300 p-3 text-left w-16", "Index" }
-                            th { class: "border border-gray-300 p-3 text-left w-24", "Simplified" }
-                            th { class: "border border-gray-300 p-3 text-left w-28", "Traditional" }
-                            th { class: "border border-gray-300 p-3 text-left w-48", "Pinyin" }
+                div {
+                    class: "",
+                    table {
+                        class: "table-fixed mx-auto border-collapse border border-white w-[800px] mb-14",
+                        thead {
+                            tr {
+                                class: "bg-white text-black",
+                                th { class: "border border-gray-300 p-3 text-left w-16", "Index" }
+                                th { class: "border border-gray-300 p-3 text-left w-24", "Simplified" }
+                                th { class: "border border-gray-300 p-3 text-left w-28", "Traditional" }
+                                th { class: "border border-gray-300 p-3 text-left w-48", "Pinyin" }
                             th { class: "border border-gray-300 p-3 text-left w-[200px]", "Meaning" }
                             th { class: "border border-gray-300 p-3 text-left w-24", "Strokes" }
                         }
                     }
                     tbody {
+                            class: "inline-block overflow-y-scroll w-[800px] h-[500px] mb-1",
                         for item in cached_items.read().iter() {
                             tr {
-                                td { class: "border border-gray-300 p-3", "{item.id}" }
-                                td { class: "border border-gray-300 p-3", "{item.simplified.as_deref().unwrap_or(\"\")}" }
-                                td { class: "border border-gray-300 p-3 wrap-anywhere", "{item.traditional}" }
-                                td { class: "border border-gray-300 p-3", "{item.true_pinyin}" }
-                                td { class: "border border-gray-300 p-3 wrap-anywhere", "{item.meaning}" }
-                                td { class: "border border-gray-300 p-3", "{item.strokes}" }
+                                td { class: "border border-gray-300 p-3 w-16", "{item.id}" }
+                                td { class: "border border-gray-300 p-3 w-24", "{item.simplified.as_deref().unwrap_or(\"\")}" }
+                                td { class: "border border-gray-300 p-3 w-30 wrap-anywhere", "{item.traditional}" }
+                                td { class: "border border-gray-300 p-3 w-50", "{item.true_pinyin}" }
+                                td { class: "border border-gray-300 p-3 w-[210px] wrap-anywhere", "{item.meaning}" }
+                                td { class: "border border-gray-300 p-3 w-24 text-center", "{item.strokes}" }
                             }
                         }
                     }
                 }
+                    }
+
             }
         }
     }
