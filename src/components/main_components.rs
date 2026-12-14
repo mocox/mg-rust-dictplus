@@ -10,7 +10,7 @@ pub fn MainHeader() -> Element {
             div {
                 class: "flex flex-row justify-start gap-3",
                 Link { to: Route::Home,
-                    span { "🔥 Hero! " }
+                    span { "🔥 Home! " }
                 },
                     Link { to: Route::RadicalView,
                     span { "🈷️ Radicals! " }

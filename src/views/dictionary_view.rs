@@ -59,6 +59,12 @@ pub fn DictionaryView() -> Element {
                         },
                         "Search"
                     }
+                    if !has_error {
+                        span {
+                            class: "ml-2",
+                            "Total: {cached_items.read().len()} items"
+                        }
+                    }
                 }
             }
 
