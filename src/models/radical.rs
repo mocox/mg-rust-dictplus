@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Represents a radical entity from the database
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Radical {
     pub index: i32,
     pub simplified: Option<String>,
