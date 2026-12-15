@@ -18,7 +18,7 @@ pub fn Home() -> Element {
             }
             p{
                 class: "text-center",
-                "Mo!! Dioxus is a Rust framework for building high-performance web applications."
+                "Mo!! Dioxus is a Rust framework for building high-performance web, desktop and mobile applications."
             }
         }
     }

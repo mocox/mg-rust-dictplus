@@ -1,5 +1,5 @@
 use dioxus::prelude::*;
-use crate::mg_routes::Route;
+use crate::routes::Route;
 
 
 #[component]

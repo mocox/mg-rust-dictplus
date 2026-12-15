@@ -2,14 +2,14 @@
 mod constants;
 mod components;
 mod views;
-mod mg_routes;
+mod routes;
 pub mod library;
 pub mod backend;
 pub mod models;
 
 use constants::{FAVICON, MAIN_CSS, TAILWIND_CSS};
 use dioxus::prelude::*;
-use crate::mg_routes::Route;
+use crate::routes::Route;
 
 fn main() {
     dioxus::launch(App);
