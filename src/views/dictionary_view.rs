@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::backend::dictionary_apis::get_dict_items;
+use crate::backend::dictionary::dictionary_apis::get_dict_items;
 use crate::components::dictionary::{
     dictionary_search::DictionarySearch,
     dictionary_status::DictionaryStatus,

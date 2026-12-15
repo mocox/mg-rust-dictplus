@@ -1,6 +1,7 @@
-use rusqlite::Row;
 use crate::backend::data_connection;
 use crate::models::radical::Radical;
+use rusqlite::{Error, Row};
+
 
 /// Retrieves all radicals from the radicals table
 ///
@@ -34,7 +35,7 @@ pub fn get_radicals_by_strokes(strokes: i32) -> Result<Vec<Radical>, Box<dyn std
         .map_err(Into::into)
 }
 
-fn build_rad_from_row(row: &Row) -> Result<Radical, rusqlite::Error> {
+fn build_rad_from_row(row: &Row) -> Result<Radical, Error> {
     Ok(Radical {
         index: row.get(0)?,
         simplified: row.get(1)?,

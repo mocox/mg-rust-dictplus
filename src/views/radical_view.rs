@@ -1,9 +1,8 @@
-use dioxus::prelude::*;
-use crate::backend::radical_apis::get_radicals;
+use backend::radicals::radicals_apis::get_radicals;
 use crate::library::page_title::PageTitle;
 use crate::models::radical::Radical;
-
-
+use dioxus::prelude::*;
+use crate::backend;
 
 #[component]
 pub fn RadicalView() -> Element {

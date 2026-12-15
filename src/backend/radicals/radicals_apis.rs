@@ -12,12 +12,12 @@ fn db_error(error: impl std::fmt::Display) -> ServerFnError {
 
 #[get("/api/radicals")]
 pub async fn get_radicals() -> Result<Vec<Radical>, ServerFnError> {
-    crate::backend::radicals::get_all_radicals().map_err(db_error)
+    crate::backend::radicals::radicals_db::get_all_radicals().map_err(db_error)
 }
 
 #[get("/api/radicals/by-strokes/:strokes")]
 pub async fn get_radicals_by_strokes(strokes: i32) -> Result<Vec<Radical>, ServerFnError> {
-    crate::backend::radicals::get_radicals_by_strokes(strokes).map_err(db_error)
+    crate::backend::radicals::radicals_db::get_radicals_by_strokes(strokes).map_err(db_error)
 }
 
 #[cfg(all(test, feature = "server"))]

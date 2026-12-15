@@ -13,5 +13,5 @@ fn db_error(error: impl std::fmt::Display) -> ServerFnError {
 
 #[get("/api/dictionary/by-meaning/:criteria")]
 pub async fn get_dict_items(criteria: String) -> dioxus::Result<Vec<DictionaryModel>, ServerFnError> {
-    crate::backend::dictionary::get_entries(criteria).map_err(db_error)
+    crate::backend::dictionary::dictionary_db::get_entries(criteria).map_err(db_error)
 }

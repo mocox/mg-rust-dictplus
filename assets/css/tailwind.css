@@ -182,9 +182,6 @@
   .bottom-0 {
     bottom: calc(var(--spacing) * 0);
   }
-  .float-right {
-    float: right;
-  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
