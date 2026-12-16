@@ -6,6 +6,8 @@ use crate::components::dictionary::{
     dictionary_status::DictionaryStatus,
     dictionary_table::DictionaryTable,
 };
+
+use crate::library::page_title::PageTitle;
 use crate::models::dictionary_model::DictionaryModel;
 
 #[component]
@@ -41,7 +43,7 @@ pub fn DictionaryView() -> Element {
         div {
             div {
                 class: "p-3 text-center",
-                h1 { "Dictionary View" }
+                PageTitle { title:"Dictionary View" }
                 p { "Search Chinese entries by meaning." }
             }
 

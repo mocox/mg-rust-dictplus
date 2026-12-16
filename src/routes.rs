@@ -1,7 +1,7 @@
 
 
 use dioxus::prelude::*;
-pub use crate::components::main_layout::MainLayout;
+pub use crate::components::layout::main_layout::MainLayout;
 pub use crate::views::{home::Home, radical_view::RadicalView, dictionary_view::DictionaryView};
 
 #[derive(Routable, Clone, PartialEq)]
