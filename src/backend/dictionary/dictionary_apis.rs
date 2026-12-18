@@ -1,5 +1,5 @@
 use dioxus::prelude::*;
-use crate::models::dictionary_model::DictionaryModel;
+use crate::models::dictionary::DictionaryModel;
 
 
 fn db_error(error: impl std::fmt::Display) -> ServerFnError {

@@ -18,6 +18,12 @@ pub fn MainHeader() -> Element {
                 Link { to: Route::DictionaryView,
                     span { "🈷️ Dictionary! " }
                 }
+                Link { to: Route::WritingView,
+                    span { "Writing practice!" }
+                }
+                Link { to: Route::CharacterView,
+                    span { "Hsk Characters!" }
+                }
             }
         }
     }

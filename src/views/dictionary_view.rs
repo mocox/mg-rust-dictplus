@@ -8,7 +8,7 @@ use crate::components::dictionary::{
 };
 
 use crate::library::page_title::PageTitle;
-use crate::models::dictionary_model::DictionaryModel;
+use crate::models::dictionary::DictionaryModel;
 
 #[component]
 pub fn DictionaryView() -> Element {

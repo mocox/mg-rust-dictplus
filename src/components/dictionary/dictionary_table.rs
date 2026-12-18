@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::models::dictionary_model::DictionaryModel;
+use crate::models::dictionary::DictionaryModel;
 
 const TABLE_HEADER_CELL: &str = "border border-black p-3 text-left";
 const TABLE_CELL: &str = "border border-gray-300 p-3";

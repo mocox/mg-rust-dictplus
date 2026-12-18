@@ -1,6 +1,6 @@
 use rusqlite::{Error, Row};
 use crate::backend::data_connection;
-use crate::models::dictionary_model::DictionaryModel;
+use crate::models::dictionary::DictionaryModel;
 
 pub fn get_entries(criteria: String) -> Result<Vec<DictionaryModel>, Box<dyn std::error::Error>> {
     let conn = data_connection::connect_to_db()?;
