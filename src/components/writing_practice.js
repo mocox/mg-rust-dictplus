@@ -1,10 +1,19 @@
-const [id, characters] = await dioxus.recv();
 const root = document.getElementById(id);
-if (!root) return;
+if (!root) {
+    console.error('[writing-practice] element not found for ID:', id);
+    return;
+}
+
+console.log('[writing-practice] received ID:', id);
+console.log('[writing-practice] root:', root);
+const characters = Array.from(characterText);
+
+console.log('[writing-practice] received characters:', { characterText, characters });
 
 root.replaceChildren();
-if (!characters.length) {
-    root.textContent = 'Enter characters and start practice.';
+if (!characterText.length) {
+    console.warn('[writing-practice] no characters were passed to the practice script');
+    root.textContent = 'No characters were passed to the practice area. Check the browser console for [writing-practice] diagnostics.';
     return;
 }
 

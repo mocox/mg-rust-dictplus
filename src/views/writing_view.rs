@@ -7,7 +7,7 @@ use crate::library::page_title::PageTitle;
 pub fn WritingView() -> Element {
     let mut input = use_signal(String::new);
     let mut characters = use_signal(Vec::<char>::new);
-    let mut session = use_signal(|| 0u64);
+    let mut session = use_signal(|| 0_u64);
 
     rsx! {
         div { class: "p-3 text-center",
@@ -24,12 +24,18 @@ pub fn WritingView() -> Element {
                     class: "border rounded p-2",
                     onclick: move |_| {
                         characters.set(input().chars().filter(|c| !c.is_whitespace()).collect());
-                        session += 1;
+                        session.set(session() + 1);
                     },
                     "Start practice"
                 }
             }
-            WritingPractice { key: "{session}", characters: characters() }
+            div {
+                "Sessions {session().to_string()}"
+            }
+            WritingPractice {
+                key: "{session()}",
+                characters: characters().iter().collect::<String>(),
+            }
         }
     }
 }

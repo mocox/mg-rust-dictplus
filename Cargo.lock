@@ -3456,6 +3456,7 @@ dependencies = [
  "dioxus",
  "rusqlite",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
