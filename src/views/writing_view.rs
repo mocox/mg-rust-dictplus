@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use chrono::Utc;
 
 use crate::components::writing_practice::WritingPractice;
 use crate::library::page_title::PageTitle;
@@ -32,8 +33,11 @@ pub fn WritingView() -> Element {
             div {
                 "Sessions {session().to_string()}"
             }
+            div {
+                "Characters: {characters().iter().collect::<String>()} - {Utc::now().to_string()}"
+            }
             WritingPractice {
-                key: "{session()}",
+                session: session(),
                 characters: characters().iter().collect::<String>(),
             }
         }

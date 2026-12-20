@@ -1,20 +1,28 @@
+const paramObj = await dioxus.recv();
+let id = paramObj.id;
+let characters = paramObj.characters;
+
+console.log('[writing-practice] received characters:', { paramObj });
+
 const root = document.getElementById(id);
-if (!root) {
-    console.error('[writing-practice] element not found for ID:', id);
-    return;
-}
+if (!root) dioxus.return();
 
-console.log('[writing-practice] received ID:', id);
-console.log('[writing-practice] root:', root);
-const characters = Array.from(characterText);
-
-console.log('[writing-practice] received characters:', { characterText, characters });
+console.log('[writing-practice] root found:', { root });
 
 root.replaceChildren();
-if (!characterText.length) {
+if (!characters.length) {
+    root.textContent = 'Enter characters and start practice.';
+    console.log('[writing-practice] no characters were passed to the practice script');
+    dioxus.return();
+}
+
+console.log('[writing-practice] received characters:', { characters });
+
+root.replaceChildren();
+if (!characters.length) {
     console.warn('[writing-practice] no characters were passed to the practice script');
     root.textContent = 'No characters were passed to the practice area. Check the browser console for [writing-practice] diagnostics.';
-    return;
+    dioxus.return();
 }
 
 const progress = document.createElement('p');
