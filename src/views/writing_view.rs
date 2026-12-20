@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::components::writing_practice::WritingPractice;
+use crate::components::writing::writing_practice::WritingPractice;
 use crate::library::page_title::PageTitle;
 
 #[component]
